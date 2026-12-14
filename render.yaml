@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sspace-download-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: standard
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: MAX_AUDIO_DURATION_SECONDS
+        value: "1800"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "1024"
+      - key: CORS_ORIGINS
+        sync: false
